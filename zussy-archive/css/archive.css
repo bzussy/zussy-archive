@@ -1,0 +1,536 @@
+/* Zussy Historical Archive — Core Stylesheet */
+
+:root {
+  --parchment:     #f5f0e8;
+  --parchment-mid: #ede6d6;
+  --parchment-dark:#d6cdb8;
+  --ink:           #1c1a16;
+  --ink-mid:       #3d3a32;
+  --ink-light:     #6b6456;
+  --accent:        #5c3d1e;
+  --accent-light:  #8b5e3c;
+  --rule:          #c4b89a;
+  --white:         #ffffff;
+  --sans:          'Georgia', 'Times New Roman', serif;
+  --mono:          'Courier New', monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--parchment);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.7;
+}
+
+/* ── Typography ── */
+
+h1, h2, h3, h4 {
+  font-family: var(--sans);
+  font-weight: normal;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+h1 { font-size: 2rem;   letter-spacing: 0.04em; }
+h2 { font-size: 1.4rem; letter-spacing: 0.03em; }
+h3 { font-size: 1.15rem; letter-spacing: 0.02em; }
+
+p { margin-bottom: 1rem; }
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; color: var(--accent-light); }
+
+/* ── Site Header ── */
+
+.site-header {
+  background-color: var(--ink);
+  color: var(--parchment);
+  padding: 1.25rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.site-header .site-title {
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--parchment);
+  text-decoration: none;
+}
+
+.site-header .site-title:hover { color: var(--parchment-mid); text-decoration: none; }
+
+.site-header .site-subtitle {
+  font-size: 0.78rem;
+  color: var(--parchment-dark);
+  letter-spacing: 0.06em;
+  margin-top: 0.15rem;
+}
+
+/* ── Main Navigation ── */
+
+.site-nav {
+  background-color: var(--ink-mid);
+  padding: 0 2rem;
+}
+
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.site-nav ul li a {
+  display: block;
+  padding: 0.65rem 1.1rem;
+  color: var(--parchment-mid);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.site-nav ul li a:hover,
+.site-nav ul li a.active {
+  color: var(--white);
+  border-bottom-color: var(--accent-light);
+  text-decoration: none;
+}
+
+/* ── Page Layout ── */
+
+.page-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 4rem;
+}
+
+.page-header {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.page-header .breadcrumb {
+  font-size: 0.78rem;
+  color: var(--ink-light);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.page-header .breadcrumb a { color: var(--ink-light); }
+.page-header .breadcrumb a:hover { color: var(--accent); }
+
+/* ── Home Page ── */
+
+.home-intro {
+  max-width: 680px;
+  margin: 0 auto 3rem;
+  text-align: center;
+  padding-top: 1rem;
+}
+
+.home-intro h1 {
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.home-intro .tagline {
+  font-size: 0.9rem;
+  color: var(--ink-light);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.home-intro p {
+  font-size: 1.05rem;
+  color: var(--ink-mid);
+}
+
+.collections-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.collection-card {
+  background: var(--parchment-mid);
+  border: 1px solid var(--rule);
+  padding: 2rem;
+}
+
+.collection-card h2 {
+  font-size: 1.2rem;
+  margin-bottom: 0.3rem;
+}
+
+.collection-card .card-meta {
+  font-size: 0.78rem;
+  color: var(--ink-light);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.collection-card p {
+  font-size: 0.95rem;
+  color: var(--ink-mid);
+  margin-bottom: 1.25rem;
+}
+
+.collection-card .card-link {
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 1px;
+}
+
+.collection-card .card-link:hover { text-decoration: none; color: var(--accent-light); border-color: var(--accent-light); }
+
+.collection-card.placeholder {
+  opacity: 0.65;
+  border-style: dashed;
+}
+
+/* ── Collection Page ── */
+
+.collection-intro {
+  max-width: 720px;
+  margin-bottom: 2.5rem;
+}
+
+.collection-intro p { color: var(--ink-mid); }
+
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.item-card {
+  background: var(--parchment-mid);
+  border: 1px solid var(--rule);
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.15s;
+}
+
+.item-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.12); text-decoration: none; }
+
+.item-card .item-thumb {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  background: var(--ink);
+}
+
+.item-card .item-info {
+  padding: 1rem 1.1rem 1.2rem;
+}
+
+.item-card .item-type {
+  font-size: 0.72rem;
+  color: var(--ink-light);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.item-card .item-title {
+  font-size: 1rem;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+}
+
+.item-card .item-date {
+  font-size: 0.8rem;
+  color: var(--ink-light);
+}
+
+/* ── Item / Artifact Page ── */
+
+.item-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (max-width: 780px) {
+  .item-layout { grid-template-columns: 1fr; }
+}
+
+/* Image Viewer */
+.image-viewer {
+  position: sticky;
+  top: 1.5rem;
+}
+
+.viewer-main {
+  background: #111;
+  border: 1px solid var(--rule);
+  overflow: hidden;
+  cursor: grab;
+  position: relative;
+  height: 480px;
+  user-select: none;
+}
+
+.viewer-main:active { cursor: grabbing; }
+
+.viewer-main img {
+  position: absolute;
+  transform-origin: 0 0;
+  will-change: transform;
+  max-width: none;
+  display: block;
+}
+
+.viewer-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.viewer-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  min-width: 80px;
+  height: 4px;
+  background: var(--ink-mid);
+  outline: none;
+  cursor: pointer;
+}
+
+.viewer-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: var(--parchment);
+  border: 2px solid var(--accent);
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.viewer-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--parchment);
+  border: 2px solid var(--accent);
+  cursor: pointer;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+}
+
+.viewer-btn {
+  background: var(--ink-mid);
+  color: var(--parchment);
+  border: none;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  font-family: var(--sans);
+}
+
+.viewer-btn:hover { background: var(--ink); }
+.viewer-btn.active { background: var(--accent); }
+
+.viewer-thumbnails {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.viewer-thumbnails img {
+  width: 72px;
+  height: 54px;
+  object-fit: cover;
+  border: 2px solid transparent;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.15s, border-color 0.15s;
+}
+
+.viewer-thumbnails img:hover { opacity: 1; }
+.viewer-thumbnails img.active { border-color: var(--accent); opacity: 1; }
+
+/* Fullscreen button */
+.viewer-fullscreen-btn {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(0,0,0,0.55);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  line-height: 1;
+  z-index: 10;
+  font-family: var(--sans);
+}
+.viewer-fullscreen-btn:hover { background: rgba(0,0,0,0.85); }
+
+/* Fullscreen overlay mode */
+.image-viewer.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: #111;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.image-viewer.is-fullscreen .viewer-main {
+  flex: 1;
+  height: auto;
+  border: none;
+}
+
+.image-viewer.is-fullscreen .viewer-controls,
+.image-viewer.is-fullscreen .viewer-thumbnails,
+.image-viewer.is-fullscreen p {
+  background: #1a1a1a;
+  padding: 6px 12px;
+  margin: 0;
+}
+
+.image-viewer.is-fullscreen .viewer-btn,
+.image-viewer.is-fullscreen .viewer-slider {
+  /* keep controls usable on dark bg */
+}
+
+.image-viewer.is-fullscreen p {
+  color: #aaa;
+  font-size: 0.72rem;
+}
+
+/* Item Text Panel */
+.item-text h1 {
+  font-size: 1.6rem;
+  margin-bottom: 0.25rem;
+}
+
+.item-meta {
+  font-size: 0.78rem;
+  color: var(--ink-light);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.text-section {
+  margin-bottom: 2rem;
+}
+
+.text-section h3 {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--parchment-dark);
+}
+
+.japanese-text {
+  font-size: 1.5rem;
+  line-height: 1.8;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+}
+
+.romanization {
+  font-size: 0.88rem;
+  color: var(--ink-light);
+  font-style: italic;
+  margin-bottom: 0.5rem;
+}
+
+.translation-text {
+  font-size: 1rem;
+  color: var(--ink-mid);
+  line-height: 1.75;
+}
+
+.context-text {
+  font-size: 0.95rem;
+  color: var(--ink-mid);
+  line-height: 1.75;
+}
+
+.context-text p { margin-bottom: 0.85rem; }
+
+/* ── About Page ── */
+
+.about-content {
+  max-width: 680px;
+}
+
+.about-content p { color: var(--ink-mid); margin-bottom: 1rem; }
+
+/* ── Footer ── */
+
+.site-footer {
+  background: var(--ink);
+  color: var(--ink-light);
+  text-align: center;
+  padding: 1.5rem 2rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  margin-top: 4rem;
+}
+
+/* ── Utilities ── */
+
+.rule {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 2rem 0;
+}
+
+.placeholder-notice {
+  background: var(--parchment-mid);
+  border: 1px dashed var(--rule);
+  padding: 2rem;
+  text-align: center;
+  color: var(--ink-light);
+  font-size: 0.9rem;
+}
